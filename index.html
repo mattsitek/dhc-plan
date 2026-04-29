@@ -1,0 +1,1133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Diversified Heating & Cooling | AI Operations Audit</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+  :root {
+    --dhc-dark: #0f1117;
+    --dhc-dark-2: #141825;
+    --dhc-card: #181b25;
+    --dhc-card-2: #1f2331;
+    --dhc-border: #252a38;
+    --dhc-blue: #4da8da;
+    --dhc-blue-light: #7ec8e3;
+    --dhc-blue-dim: rgba(77,168,218,0.12);
+    --dhc-orange: #e97217;
+    --dhc-orange-light: #f5a623;
+    --dhc-orange-dim: rgba(233,114,23,0.12);
+    --dhc-green: #4ade80;
+    --dhc-green-dim: rgba(74,222,128,0.12);
+    --dhc-red: #f87171;
+    --dhc-red-dim: rgba(248,113,113,0.12);
+    --dhc-white: #ffffff;
+    --dhc-gray: #b8c5d6;
+    --dhc-gray-light: #8a95a6;
+    --rivet-gold: #d4a574;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background: var(--dhc-dark);
+    color: var(--dhc-white);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* STICKY NAV */
+  .nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(15,17,23,0.95);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--dhc-border);
+    padding: 12px 0;
+  }
+  .nav-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .nav-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 800;
+    font-size: 18px;
+    color: var(--dhc-white);
+    letter-spacing: 1px;
+  }
+  .nav-brand img { display: block; height: 36px; width: auto; }
+  .nav-links {
+    display: flex;
+    gap: 4px;
+    flex-wrap: wrap;
+  }
+  .nav-links a {
+    color: var(--dhc-gray);
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 500;
+    padding: 6px 12px;
+    border-radius: 6px;
+    transition: all 0.15s ease;
+  }
+  .nav-links a:hover {
+    color: var(--dhc-white);
+    background: var(--dhc-card);
+  }
+
+  /* CONTAINER */
+  .container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* HERO */
+  .hero {
+    padding: 80px 0 60px;
+    background: radial-gradient(ellipse at top, rgba(77,168,218,0.08) 0%, transparent 60%),
+                radial-gradient(ellipse at bottom right, rgba(233,114,23,0.06) 0%, transparent 50%);
+    border-bottom: 1px solid var(--dhc-border);
+  }
+  .hero-badge {
+    display: inline-block;
+    background: var(--dhc-orange-dim);
+    border: 1px solid rgba(233,114,23,0.3);
+    color: var(--dhc-orange);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 6px 16px;
+    border-radius: 20px;
+    margin-bottom: 20px;
+  }
+  .hero h1 {
+    font-size: 44px;
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.5px;
+    color: var(--dhc-white);
+    margin-bottom: 20px;
+    max-width: 800px;
+  }
+  .hero h1 .accent { color: var(--dhc-orange); }
+  .hero h1 .blue { color: var(--dhc-blue); }
+  .hero-sub {
+    font-size: 16px;
+    color: var(--dhc-gray);
+    line-height: 1.6;
+    max-width: 720px;
+    margin-bottom: 32px;
+  }
+  .hero-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 28px;
+    padding-top: 24px;
+    border-top: 1px solid var(--dhc-border);
+    font-size: 12px;
+    color: var(--dhc-gray-light);
+  }
+  .hero-meta strong { color: var(--dhc-white); display: block; font-size: 14px; margin-bottom: 2px; font-weight: 600; }
+  .hero-meta .item { min-width: 120px; }
+
+  /* SECTION */
+  section {
+    padding: 56px 0;
+    border-bottom: 1px solid var(--dhc-border);
+  }
+  section:last-child { border-bottom: none; }
+
+  .section-label {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--dhc-orange);
+    margin-bottom: 12px;
+  }
+  .section-title {
+    font-size: 30px;
+    font-weight: 800;
+    color: var(--dhc-white);
+    line-height: 1.2;
+    margin-bottom: 16px;
+    letter-spacing: -0.3px;
+  }
+  .section-lede {
+    font-size: 15px;
+    color: var(--dhc-gray);
+    line-height: 1.7;
+    max-width: 760px;
+    margin-bottom: 32px;
+  }
+
+  h3 {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--dhc-white);
+    margin: 28px 0 10px;
+  }
+  h4 {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--dhc-blue);
+    margin: 18px 0 8px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  p {
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--dhc-gray);
+    margin-bottom: 12px;
+  }
+  p strong { color: var(--dhc-white); font-weight: 600; }
+
+  ul { padding-left: 20px; margin: 8px 0 16px; }
+  li {
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--dhc-gray);
+    margin-bottom: 6px;
+  }
+  li strong { color: var(--dhc-white); }
+
+  /* GAP CARDS */
+  .gap-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 16px;
+    margin: 24px 0;
+  }
+  .gap-card {
+    background: var(--dhc-card);
+    border: 1px solid var(--dhc-border);
+    border-radius: 12px;
+    padding: 22px;
+    position: relative;
+    overflow: hidden;
+  }
+  .gap-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--dhc-blue);
+  }
+  .gap-card.orange::before { background: var(--dhc-orange); }
+  .gap-card.green::before { background: var(--dhc-green); }
+  .gap-card .gap-num {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: var(--dhc-blue);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .gap-card.orange .gap-num { color: var(--dhc-orange); }
+  .gap-card.green .gap-num { color: var(--dhc-green); }
+  .gap-card h4 {
+    color: var(--dhc-white);
+    font-size: 17px;
+    font-weight: 700;
+    text-transform: none;
+    letter-spacing: 0;
+    margin: 0 0 10px;
+  }
+  .gap-card p {
+    font-size: 13px;
+    color: var(--dhc-gray);
+    margin-bottom: 12px;
+  }
+  .gap-card .gap-cost {
+    display: inline-block;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid var(--dhc-border);
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 11px;
+    color: var(--dhc-gray-light);
+    margin-top: 4px;
+  }
+  .gap-card .gap-cost strong { color: var(--dhc-orange); font-weight: 700; }
+
+  /* STAT ROW */
+  .stat-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 12px;
+    margin: 20px 0;
+  }
+  .stat-card {
+    background: var(--dhc-card);
+    border: 1px solid var(--dhc-border);
+    border-radius: 10px;
+    padding: 18px;
+    text-align: center;
+  }
+  .stat-card .num {
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--dhc-blue);
+    line-height: 1;
+    letter-spacing: -0.5px;
+  }
+  .stat-card .num.orange { color: var(--dhc-orange); }
+  .stat-card .num.green { color: var(--dhc-green); }
+  .stat-card .num.red { color: var(--dhc-red); }
+  .stat-card .label {
+    font-size: 11px;
+    color: var(--dhc-gray-light);
+    margin-top: 6px;
+    line-height: 1.4;
+  }
+
+  /* CALLOUT */
+  .callout {
+    background: var(--dhc-blue-dim);
+    border-left: 3px solid var(--dhc-blue);
+    padding: 16px 20px;
+    border-radius: 0 8px 8px 0;
+    margin: 20px 0;
+  }
+  .callout p {
+    font-size: 14px;
+    color: var(--dhc-blue-light);
+    line-height: 1.65;
+    margin: 0;
+  }
+  .callout p strong { color: var(--dhc-white); }
+  .callout.orange { background: var(--dhc-orange-dim); border-left-color: var(--dhc-orange); }
+  .callout.orange p { color: var(--dhc-orange-light); }
+  .callout.green { background: var(--dhc-green-dim); border-left-color: var(--dhc-green); }
+  .callout.green p { color: var(--dhc-green); }
+  .callout.red { background: var(--dhc-red-dim); border-left-color: var(--dhc-red); }
+  .callout.red p { color: var(--dhc-red); }
+
+  /* TABLE */
+  table.data {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 16px 0;
+    font-size: 13px;
+    background: var(--dhc-card);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  table.data th {
+    background: var(--dhc-card-2);
+    color: var(--dhc-blue);
+    font-weight: 700;
+    text-align: left;
+    padding: 12px 14px;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border-bottom: 2px solid var(--dhc-blue);
+  }
+  table.data td {
+    padding: 11px 14px;
+    border-bottom: 1px solid var(--dhc-border);
+    color: var(--dhc-gray);
+  }
+  table.data tr:last-child td { border-bottom: none; }
+  table.data tr:nth-child(even) td { background: rgba(255,255,255,0.015); }
+  table.data td.num { font-variant-numeric: tabular-nums; text-align: right; font-weight: 600; color: var(--dhc-white); }
+  table.data td.pos { color: var(--dhc-green); }
+  table.data td.neg { color: var(--dhc-red); }
+  table.data td.label { color: var(--dhc-gray); font-weight: 500; }
+
+  /* SOLUTION CARD */
+  .solution-stack { display: flex; flex-direction: column; gap: 12px; margin: 20px 0; }
+  .solution-card {
+    background: var(--dhc-card);
+    border: 1px solid var(--dhc-border);
+    border-radius: 10px;
+    padding: 18px 20px;
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 16px;
+    align-items: start;
+  }
+  .solution-card .sol-tag {
+    background: var(--dhc-blue-dim);
+    color: var(--dhc-blue);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 6px;
+    white-space: nowrap;
+    margin-top: 2px;
+  }
+  .solution-card.recommended .sol-tag {
+    background: var(--dhc-green-dim);
+    color: var(--dhc-green);
+  }
+  .solution-card.recommended {
+    border-color: rgba(74,222,128,0.3);
+    background: linear-gradient(180deg, rgba(74,222,128,0.04) 0%, var(--dhc-card) 100%);
+  }
+  .solution-card .sol-body h5 {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--dhc-white);
+    margin-bottom: 4px;
+  }
+  .solution-card .sol-body p {
+    font-size: 13px;
+    color: var(--dhc-gray);
+    line-height: 1.6;
+    margin: 0;
+  }
+  .solution-card .sol-cost {
+    text-align: right;
+    font-size: 11px;
+    color: var(--dhc-gray-light);
+    line-height: 1.4;
+    white-space: nowrap;
+  }
+  .solution-card .sol-cost strong { color: var(--dhc-white); display: block; font-size: 13px; margin-bottom: 2px; }
+  @media (max-width: 700px) {
+    .solution-card { grid-template-columns: 1fr; gap: 8px; }
+    .solution-card .sol-cost { text-align: left; }
+  }
+
+  /* PRIORITY SEQUENCE */
+  .seq-item {
+    background: var(--dhc-card);
+    border: 1px solid var(--dhc-border);
+    border-left: 4px solid var(--dhc-orange);
+    border-radius: 8px;
+    padding: 18px 22px;
+    margin: 12px 0;
+    display: grid;
+    grid-template-columns: 60px 1fr auto;
+    gap: 18px;
+    align-items: center;
+  }
+  .seq-num {
+    font-size: 36px;
+    font-weight: 900;
+    color: var(--dhc-orange);
+    line-height: 1;
+    text-align: center;
+  }
+  .seq-body h5 { font-size: 15px; font-weight: 700; color: var(--dhc-white); margin-bottom: 4px; }
+  .seq-body p { font-size: 13px; color: var(--dhc-gray); margin: 0; line-height: 1.55; }
+  .seq-meta { font-size: 11px; color: var(--dhc-gray-light); text-align: right; line-height: 1.5; white-space: nowrap; }
+  .seq-meta strong { color: var(--dhc-green); display: block; font-size: 13px; }
+  @media (max-width: 700px) {
+    .seq-item { grid-template-columns: 50px 1fr; }
+    .seq-meta { grid-column: 1 / -1; text-align: left; padding-top: 8px; border-top: 1px solid var(--dhc-border); }
+  }
+
+  /* COMPARE GRID */
+  .compare-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin: 20px 0;
+  }
+  @media (max-width: 700px) { .compare-grid { grid-template-columns: 1fr; } }
+  .compare-card {
+    background: var(--dhc-card);
+    border: 1px solid var(--dhc-border);
+    border-radius: 12px;
+    padding: 22px;
+  }
+  .compare-card.recommended {
+    border-color: rgba(74,222,128,0.4);
+    background: linear-gradient(180deg, rgba(74,222,128,0.06) 0%, var(--dhc-card) 100%);
+    position: relative;
+  }
+  .compare-card.recommended::after {
+    content: 'RECOMMENDED';
+    position: absolute;
+    top: 14px; right: 14px;
+    background: var(--dhc-green);
+    color: var(--dhc-dark);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    padding: 4px 10px;
+    border-radius: 4px;
+  }
+  .compare-card h4 {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--dhc-white);
+    margin: 0 0 6px;
+    text-transform: none;
+    letter-spacing: 0;
+  }
+  .compare-card .compare-tag {
+    font-size: 11px;
+    color: var(--dhc-gray-light);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 14px;
+    font-weight: 600;
+  }
+  .compare-card ul { margin: 12px 0; padding-left: 18px; }
+  .compare-card li { font-size: 13px; line-height: 1.6; }
+
+  /* BLOCKQUOTE / ATTRIBUTION */
+  .quote {
+    background: var(--dhc-card);
+    border-left: 3px solid var(--dhc-blue);
+    padding: 18px 24px;
+    border-radius: 0 10px 10px 0;
+    margin: 24px 0;
+  }
+  .quote p { font-style: italic; color: var(--dhc-gray); font-size: 15px; margin: 0; }
+  .quote .by { font-style: normal; font-size: 12px; color: var(--dhc-blue); margin-top: 8px; font-weight: 600; }
+
+  /* FOOTER */
+  footer {
+    background: var(--dhc-dark-2);
+    padding: 40px 0 30px;
+    text-align: center;
+    border-top: 1px solid var(--dhc-border);
+  }
+  .footer-brand {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--dhc-white);
+    letter-spacing: 1px;
+    margin-bottom: 4px;
+  }
+  .footer-brand span { color: var(--rivet-gold); }
+  .footer-meta { font-size: 11px; color: var(--dhc-gray-light); line-height: 1.7; }
+  .footer-meta a { color: var(--dhc-blue); text-decoration: none; }
+
+  /* RESPONSIVE */
+  @media (max-width: 700px) {
+    .hero { padding: 56px 0 40px; }
+    .hero h1 { font-size: 30px; }
+    .hero-sub { font-size: 14px; }
+    .section-title { font-size: 24px; }
+    section { padding: 40px 0; }
+    .nav-links { display: none; }
+  }
+
+</style>
+</head>
+<body>
+
+<!-- STICKY NAV -->
+<div class="nav">
+  <div class="nav-inner">
+    <div class="nav-brand">
+      <img src="dhc-logo.png" alt="Diversified Heating &amp; Cooling">
+    </div>
+    <nav class="nav-links">
+      <a href="#summary">Summary</a>
+      <a href="#gap-1">Marketing</a>
+      <a href="#gap-2">Hiring</a>
+      <a href="#gap-3">Plumbing</a>
+      <a href="#sequence">Plan</a>
+      <a href="#unlock">Revenue Unlock</a>
+      <a href="#investment">Investment</a>
+      <a href="#next">Next Steps</a>
+    </nav>
+  </div>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="container">
+    <div class="hero-badge">DHC Growth Blueprint</div>
+    <h1>Three constraints between you and the next <span class="accent">$2 million</span> in <span class="blue">DHC revenue</span>.</h1>
+    <p class="hero-sub">An operating system to capture more of the leads you're already paying for, fill every truck, and unlock plumbing as a profit center. The math is inside.</p>
+    <div class="hero-meta">
+      <div class="item"><strong>Prepared for</strong>Scott Bartram, DHC</div>
+      <div class="item"><strong>Prepared by</strong>Matt Sitek, Rivet Automation</div>
+      <div class="item"><strong>Date</strong>April 2026</div>
+      <div class="item"><strong>Format</strong>Diagnostic + Growth Plan</div>
+    </div>
+  </div>
+</div>
+
+<!-- EXECUTIVE SUMMARY -->
+<section id="summary">
+  <div class="container">
+    <div class="section-label">Executive Summary</div>
+    <h2 class="section-title">Three constraints. One operating system. A real growth plan.</h2>
+    <p class="section-lede">Three things came out of our conversation that are worth real money. None of them require ripping up what you've built. They require an operating system around the marketing dollars you're already spending, a hiring engine that fills every truck, and a smart move on the plumbing side that unlocks the next leg of growth.</p>
+
+    <div class="gap-grid">
+      <div class="gap-card">
+        <div class="gap-num">Constraint 1</div>
+        <h4>Marketing operating system</h4>
+        <p>You're investing in two agencies and producing real leads. What we don't have yet is visibility into which channels are producing what, and a unified strategy across both. Same dollars, more closed jobs.</p>
+        <span class="gap-cost">Year 1 revenue lift: <strong>$60K to $90K</strong></span>
+      </div>
+      <div class="gap-card orange">
+        <div class="gap-num">Constraint 2</div>
+        <h4>Tech hiring funnel</h4>
+        <p>Every empty truck is roughly $30K/mo in revenue you can't capture. Indeed and word-of-mouth aren't producing the volume you need. We've already built a funnel for the two archetypes that actually convert.</p>
+        <span class="gap-cost">Year 1 revenue unlock: <strong>~$360K</strong></span>
+      </div>
+      <div class="gap-card green">
+        <div class="gap-num">Constraint 3</div>
+        <h4>Plumbing capability</h4>
+        <p>Without a master plumber on staff you can't pull permits, take new construction, install water heaters, or bundle plumbing into HVAC jobs. There may be a faster path than recruiting one. You may be able to acquire two.</p>
+        <span class="gap-cost">Year 1 unlock: <strong>$200K organic, $1.6M+ if we acquire</strong></span>
+      </div>
+    </div>
+
+    <div class="callout">
+      <p><strong>The headline:</strong> Three constraints unlocked is <strong>$620K to $730K</strong> in year one revenue without the acquisition, and <strong>$2M+</strong> in year one if we close on the Northville plumbing deal. The same DHC, the same crew, the same Vince and Brian. Just an operating layer that makes everything you already do produce more.</p>
+    </div>
+  </div>
+</section>
+
+<!-- GAP 1: MARKETING -->
+<section id="gap-1">
+  <div class="container">
+    <div class="section-label">Constraint 1 of 3</div>
+    <h2 class="section-title">Build an operating system around your marketing spend.</h2>
+    <p class="section-lede">You have two agency partners producing real activity. What we don't have yet is the visibility layer that ties them together and the strategy that makes the same dollars produce more closed jobs. The opportunity isn't to spend more. It's to make every dollar already in motion do more work.</p>
+
+    <h3>What we know today</h3>
+    <p>Roughly $4,000/mo invested across Google (Vince) and social (Brian). Real leads coming in. The unanswered questions are which channels are producing the bookings, what the close rate looks like by source, and whether a unified strategy across both partners produces more revenue than the two of them running independently. We don't need to assume what's broken. We need visibility, then we'll know.</p>
+
+    <h3>The customer math</h3>
+    <p>Using the working numbers from our conversation:</p>
+
+    <table class="data">
+      <thead><tr><th>Input</th><th>Assumption</th><th>Value</th></tr></thead>
+      <tbody>
+        <tr><td class="label">Average service call ticket</td><td class="label">Diagnostic + repair</td><td class="num">$325</td></tr>
+        <tr><td class="label">Average install ticket</td><td class="label">Full system replacement</td><td class="num">$12,000</td></tr>
+        <tr><td class="label">Mix</td><td class="label">70% service / 30% install</td><td class="num">Blended</td></tr>
+        <tr><td class="label"><strong>Blended customer ticket</strong></td><td class="label">Year 1 value</td><td class="num"><strong>$3,827</strong></td></tr>
+        <tr><td class="label">Cost per conversion</td><td class="label">Lead generated</td><td class="num">$249</td></tr>
+        <tr><td class="label">Close rate on conversions</td><td class="label">Lead to customer</td><td class="num">33%</td></tr>
+        <tr><td class="label"><strong>Cost to acquire a customer</strong></td><td class="label">$249 / 33%</td><td class="num"><strong>$755</strong></td></tr>
+      </tbody>
+    </table>
+
+    <h3>The current run rate</h3>
+    <div class="stat-row">
+      <div class="stat-card"><div class="num">$4,000</div><div class="label">Monthly marketing investment</div></div>
+      <div class="stat-card"><div class="num">5.3</div><div class="label">New customers/month at $755 each</div></div>
+      <div class="stat-card"><div class="num">$20.3K</div><div class="label">Monthly revenue from new customers</div></div>
+      <div class="stat-card"><div class="num orange">$243K</div><div class="label">Annual revenue from new customer acquisition</div></div>
+    </div>
+
+    <h3>What a 20% efficiency lift looks like</h3>
+    <p>A 20% improvement in customer acquisition cost is achievable through visibility alone. When you can see which channel and which message produces actual customers (not just clicks or calls), you can shift dollars away from what isn't working and toward what is. Same total spend, more customers.</p>
+
+    <table class="data">
+      <thead><tr><th>Metric</th><th>Today</th><th>20% lift</th><th>20% lift + close rate to 45%</th></tr></thead>
+      <tbody>
+        <tr><td class="label">Cost per customer</td><td class="num">$755</td><td class="num pos">$604</td><td class="num pos">$553</td></tr>
+        <tr><td class="label">New customers/month</td><td class="num">5.3</td><td class="num pos">6.6</td><td class="num pos">7.2</td></tr>
+        <tr><td class="label">Monthly revenue</td><td class="num">$20,283</td><td class="num pos">$25,338</td><td class="num pos">$27,673</td></tr>
+        <tr><td class="label">Annual revenue</td><td class="num">$243,432</td><td class="num pos">$304,056</td><td class="num pos">$332,076</td></tr>
+        <tr><td class="label"><strong>Year 1 revenue lift</strong></td><td class="num">baseline</td><td class="num pos"><strong>+$60,624</strong></td><td class="num pos"><strong>+$88,644</strong></td></tr>
+      </tbody>
+    </table>
+
+    <div class="callout green">
+      <p><strong>The opportunity:</strong> Same $4K/mo investment, $60K to $90K more revenue in year one, achieved by tying the two channels together with a strategy and seeing what the data actually says.</p>
+    </div>
+
+    <h3>The plan</h3>
+    <div class="solution-stack">
+      <div class="solution-card recommended">
+        <div class="sol-tag">Step 1</div>
+        <div class="sol-body">
+          <h5>Channel attribution and lightweight reporting</h5>
+          <p>Visibility first. Track every inbound lead by source. Tag every booked job with the channel that produced it. Within 30 days you have a real picture of what Vince's spend is producing, what Brian's spend is producing, and where the closed-job dollars actually come from.</p>
+        </div>
+      </div>
+      <div class="solution-card">
+        <div class="sol-tag">Step 2</div>
+        <div class="sol-body">
+          <h5>Audit the close rate on existing leads</h5>
+          <p>Listen to 50 inbound calls. Map where they die. Tighten the dispatcher script. Add a maintenance plan offer at every close. The close-rate lever is bigger than the volume lever.</p>
+        </div>
+      </div>
+      <div class="solution-card">
+        <div class="sol-tag">Step 3</div>
+        <div class="sol-body">
+          <h5>Marketing accountability scorecard</h5>
+          <p>Once data exists, both agencies receive a monthly scorecard: spend, leads, cost per lead, conversion to booked job, revenue produced. The same conversation with both partners. Same dollars, more closed jobs is the operating standard.</p>
+        </div>
+      </div>
+      <div class="solution-card">
+        <div class="sol-tag">Step 4</div>
+        <div class="sol-body">
+          <h5>Cohesive cross-channel marketing strategy</h5>
+          <p>Take what's working from both partners, sharpen it, and unify it. Consistent message across Google and social. Targeting that reinforces between channels. The marketing functions as one system designed for DHC, not two independent vendors running in parallel.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="callout">
+      <p><strong>Recommendation:</strong> Visibility first, close-rate audit second, accountability scorecard third, unified strategy fourth. We do not need more leads in April. We need to see what the existing leads are doing, then make every dollar Vince and Brian are spending work harder for DHC.</p>
+    </div>
+  </div>
+</section>
+
+<!-- GAP 2: HIRING -->
+<section id="gap-2">
+  <div class="container">
+    <div class="section-label">Constraint 2 of 3</div>
+    <h2 class="section-title">Fill every truck. Capture the $30K/mo each one represents.</h2>
+    <p class="section-lede">Every empty truck is roughly $30K/mo in revenue you can't bill. Indeed pulls commodity candidates. Word of mouth is unpredictable. The two archetypes that actually convert into HVAC techs in 2026 are not on the job boards. They're scrolling.</p>
+
+    <div class="stat-row">
+      <div class="stat-card"><div class="num red">$30K</div><div class="label">Lost revenue per empty truck per month</div></div>
+      <div class="stat-card"><div class="num red">$360K</div><div class="label">Annual cost of one unfilled seat</div></div>
+      <div class="stat-card"><div class="num orange">2</div><div class="label">Archetypes that convert (already mapped)</div></div>
+    </div>
+
+    <h3>What's already built</h3>
+    <p>The funnel is live at <strong>dhc-hiring-solution.vercel.app</strong>. Two landing pages, two tailored ad concepts, a VideoAsk screening flow, and an interview pipeline. The whole system was built around two profiles:</p>
+    <ul>
+      <li><strong>The PE Refugee:</strong> the corporate manager who got squeezed out by a private equity rollup, has hands-on aptitude, and wants out of cubicle work. Pays well in trades. Loyal once placed.</li>
+      <li><strong>The Desk Escapee:</strong> the white-collar burnout in their late 20s to mid 30s ready to pivot into skilled work. Trainable, motivated, and increasingly common.</li>
+    </ul>
+
+    <h3>The math on activation</h3>
+    <table class="data">
+      <thead><tr><th>Input</th><th>Assumption</th><th>Result</th></tr></thead>
+      <tbody>
+        <tr><td class="label">Cost per qualified application</td><td class="label">Industry benchmark for trades hiring</td><td class="num">$80 to $150</td></tr>
+        <tr><td class="label">Qualified applications/mo</td><td class="label">From a modest ad investment</td><td class="num">7 to 12</td></tr>
+        <tr><td class="label">VideoAsk screen pass rate</td><td class="label">Filters to interview-ready</td><td class="num">30% to 50%</td></tr>
+        <tr><td class="label">Hires per quarter</td><td class="label">Conservative</td><td class="num">1 to 2</td></tr>
+        <tr><td class="label">Revenue unlocked per hire</td><td class="label">First 90 days</td><td class="num pos">$90,000</td></tr>
+        <tr><td class="label"><strong>Year 1 revenue unlock</strong></td><td class="label">1 to 2 seats filled by Q3</td><td class="num pos"><strong>~$360,000</strong></td></tr>
+      </tbody>
+    </table>
+
+    <h3>The plan</h3>
+    <div class="solution-stack">
+      <div class="solution-card recommended">
+        <div class="sol-tag">Start here</div>
+        <div class="sol-body">
+          <h5>Activate the funnel that's already built</h5>
+          <p>Launch the two landing pages, turn on a modest Meta ad budget, route every qualified screen to a single calendar link. 30 day target: 5 to 10 screened candidates. 60 day target: first hire.</p>
+        </div>
+      </div>
+      <div class="solution-card">
+        <div class="sol-tag">Parallel</div>
+        <div class="sol-body">
+          <h5>Stand up a referral bounty</h5>
+          <p>A bounty to any current tech who refers a hire that stays 90 days. Often the highest-quality source in trades.</p>
+        </div>
+      </div>
+      <div class="solution-card">
+        <div class="sol-tag">Always-on</div>
+        <div class="sol-body">
+          <h5>Keep Indeed and ZipRecruiter running</h5>
+          <p>Worth running, but commodity. Treat them as fill-in volume, not the primary channel. Don't increase spend here.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="callout green">
+      <p><strong>Recommendation:</strong> Activate the funnel. Add the referral bounty in parallel. First hire by day 60 is realistic. That's the same hire that pays back the entire Q2 investment in 30 days.</p>
+    </div>
+  </div>
+</section>
+
+<!-- GAP 3: PLUMBING -->
+<section id="gap-3">
+  <div class="container">
+    <div class="section-label">Constraint 3 of 3</div>
+    <h2 class="section-title">Unlock plumbing as a real profit center.</h2>
+    <p class="section-lede">You raised the master plumber question because of what it unlocks: permits, new construction, water heater installs, full bath and kitchen jobs, commercial system bundles, and the ability to attach plumbing to HVAC service calls instead of referring them out. Before we get to the how, let's size the opportunity.</p>
+
+    <h3>What a master plumber unlocks (let's confirm the math together)</h3>
+    <p>This is our working estimate based on a typical Metro Detroit HVAC operation your size. We want to validate each line with you before locking the plan in. The order of magnitude is what matters here, and the order of magnitude is large.</p>
+
+    <table class="data">
+      <thead><tr><th>Revenue stream unlocked</th><th>Volume estimate</th><th>Avg ticket</th><th>Annual revenue</th></tr></thead>
+      <tbody>
+        <tr><td class="label">Standard water heater installs (with permits)</td><td class="label">2 / month</td><td class="num">$3,500</td><td class="num pos">$84,000</td></tr>
+        <tr><td class="label">Tankless water heater installs</td><td class="label">1 / month</td><td class="num">$5,500</td><td class="num pos">$66,000</td></tr>
+        <tr><td class="label">Bath / kitchen plumbing on HVAC remodels</td><td class="label">1 / month</td><td class="num">$4,000</td><td class="num pos">$48,000</td></tr>
+        <tr><td class="label">Commercial system installs (plumbing + HVAC bundle)</td><td class="label">1 every 2 months</td><td class="num">$15,000</td><td class="num pos">$90,000</td></tr>
+        <tr><td class="label">New construction installs (residential)</td><td class="label">Variable</td><td class="num">TBD</td><td class="num">Confirm with Scott</td></tr>
+        <tr><td class="label"><strong>Conservative annual revenue unlock</strong></td><td class="label">Master plumber capability on staff</td><td class="num"></td><td class="num pos"><strong>$200K to $280K</strong></td></tr>
+      </tbody>
+    </table>
+
+    <div class="callout orange">
+      <p><strong>Question for Scott in our review:</strong> How many water heater jobs, tankless installs, bath/kitchen jobs, and commercial system bundles are you currently turning down or referring out per month? If our estimate is high, we adjust. If it's low, the case for solving this only gets stronger.</p>
+    </div>
+
+    <h3>Two paths to capture it</h3>
+    <div class="compare-grid">
+      <div class="compare-card">
+        <div class="compare-tag">Path A</div>
+        <h4>Recruit one master plumber</h4>
+        <ul>
+          <li>Targeted outreach via LinkedIn, MPMCA, semi-retired pros</li>
+          <li>Salary range $80K to $120K + benefits</li>
+          <li>Time to hire: 3 to 6 months</li>
+          <li>Adds capability, no immediate revenue</li>
+          <li>You still need to build the plumbing book of business</li>
+        </ul>
+        <p><strong>Year 1 cost:</strong> $100K to $130K. <strong>Year 1 revenue add:</strong> $0 to $200K (uncertain).</p>
+      </div>
+      <div class="compare-card recommended">
+        <div class="compare-tag">Path B</div>
+        <h4>Acquire the Northville plumbing company</h4>
+        <ul>
+          <li>2 master plumbers + owner already in place</li>
+          <li>4 trucks and inventory included</li>
+          <li>$1.43M existing revenue, $260K NOI</li>
+          <li>3 property management contracts (recurring)</li>
+          <li>Zero marketing today, room to grow</li>
+        </ul>
+        <p><strong>Acquisition price:</strong> $800K. <strong>Year 1 cash flow after debt:</strong> ~$125K to $205K. <strong>Capability:</strong> immediate.</p>
+      </div>
+    </div>
+
+    <h3>The acquisition target, by the numbers</h3>
+    <p>The owner shared 2023 and 2024 financials. The numbers hold up. Here is what's on the table:</p>
+
+    <table class="data">
+      <thead><tr><th>Metric</th><th>2023</th><th>2024</th><th>Read</th></tr></thead>
+      <tbody>
+        <tr><td class="label">Revenue</td><td class="num">$1,450,101</td><td class="num">$1,431,472</td><td class="label">Stable, not growing</td></tr>
+        <tr><td class="label">Gross profit</td><td class="num">$731,181</td><td class="num">$796,301</td><td class="label">55.6% GM (healthy)</td></tr>
+        <tr><td class="label">Operating expenses</td><td class="num">$468,758</td><td class="num">$535,478</td><td class="label">Wage growth driving cost up</td></tr>
+        <tr><td class="label">Net operating income</td><td class="num">$262,423</td><td class="num">$260,823</td><td class="label">Flat (good)</td></tr>
+        <tr><td class="label">Officer wages (add-back)</td><td class="num">$91,000</td><td class="num">$94,000</td><td class="label">Comes off when seller leaves</td></tr>
+        <tr><td class="label">Depreciation (add-back)</td><td class="num">$103,406</td><td class="num">$31,423</td><td class="label">Non-cash</td></tr>
+        <tr><td class="label">Advertising spend</td><td class="num">$5,693</td><td class="num">$4,358</td><td class="label pos">Zero marketing today (upside)</td></tr>
+        <tr><td class="label">Net income</td><td class="num">$154,278</td><td class="num">$221,511</td><td class="label">Improving margin</td></tr>
+      </tbody>
+    </table>
+
+    <h3>Seller's discretionary earnings (the number that matters)</h3>
+    <p>SDE is what the business actually generates for an owner-operator. It's NOI plus the seller's compensation plus non-cash depreciation. It's what banks underwrite to and what acquisition multiples are quoted against.</p>
+
+    <table class="data">
+      <thead><tr><th>Build-up</th><th>2024 Amount</th></tr></thead>
+      <tbody>
+        <tr><td class="label">Net Operating Income</td><td class="num">$260,823</td></tr>
+        <tr><td class="label">+ Officer compensation add-back</td><td class="num pos">$94,000</td></tr>
+        <tr><td class="label">+ Depreciation & amortization (non-cash)</td><td class="num pos">$31,423</td></tr>
+        <tr><td class="label"><strong>Seller's Discretionary Earnings (SDE)</strong></td><td class="num"><strong>$386,246</strong></td></tr>
+      </tbody>
+    </table>
+
+    <div class="stat-row">
+      <div class="stat-card"><div class="num green">2.07x</div><div class="label">Asking price as multiple of SDE</div></div>
+      <div class="stat-card"><div class="num">2.5 to 3.5x</div><div class="label">Industry comp range for plumbing co's</div></div>
+      <div class="stat-card"><div class="num green">$386K</div><div class="label">Annual SDE (your earnings power)</div></div>
+    </div>
+
+    <div class="callout green">
+      <p><strong>The deal is priced below market.</strong> A plumbing service business with $386K SDE and three locked-in property management contracts would typically trade at $965K to $1.35M. The $800K ask suggests a motivated seller, an off-market deal, or both. That's an advantage if it holds up under diligence.</p>
+    </div>
+
+    <h3>What it costs to own it (full deal economics)</h3>
+    <table class="data">
+      <thead><tr><th>Line item</th><th>Amount</th><th>Note</th></tr></thead>
+      <tbody>
+        <tr><td class="label">Acquisition price</td><td class="num">$800,000</td><td class="label">Below market at 2.07x SDE</td></tr>
+        <tr><td class="label">Down payment (10%)</td><td class="num">$80,000</td><td class="label">Cash at close</td></tr>
+        <tr><td class="label">SBA 7(a) loan (10 years, ~10.5%)</td><td class="num">$720,000</td><td class="label">Bank-financed</td></tr>
+        <tr><td class="label">Monthly debt service</td><td class="num">~$9,715</td><td class="label">From acquired company's NOI</td></tr>
+        <tr><td class="label">Annual debt service</td><td class="num">~$116,584</td><td class="label">DSCR 2.24x (very bankable)</td></tr>
+        <tr><td class="label">Quality of Earnings review (CPA)</td><td class="num">$5,000 to $10,000</td><td class="label">Pass-through, paid direct</td></tr>
+        <tr><td class="label">M&A attorney (purchase agreement, non-compete, transition)</td><td class="num">$5,000 to $15,000</td><td class="label">Pass-through, paid direct</td></tr>
+        <tr><td class="label">Rivet success fee (1.5% of deal value, on close)</td><td class="num">$12,000</td><td class="label">Quarterback the deal, lead operational and strategic DD, drive integration</td></tr>
+        <tr><td class="label"><strong>Total cash needed at close</strong></td><td class="num"><strong>~$102K to $117K</strong></td><td class="label">Excludes 6-month retainer</td></tr>
+      </tbody>
+    </table>
+
+    <p>Banks look for a DSCR of 1.25x or better on SBA deals. This deal underwrites at 2.24x without any optimization. That's bankable. The deal also clears closing costs, professional fees, and Rivet's success fee from the cash flow it generates in year one.</p>
+
+    <h3>Year 1 cash flow if you acquire</h3>
+    <table class="data">
+      <thead><tr><th>Line item</th><th>Conservative</th><th>With marketing engine</th></tr></thead>
+      <tbody>
+        <tr><td class="label">Cash NOI (NOI + D&A)</td><td class="num">$292,246</td><td class="num">$292,246</td></tr>
+        <tr><td class="label">+ Marketing-driven revenue lift (20% to 40%)</td><td class="num">+$0</td><td class="num pos">+$80,000</td></tr>
+        <tr><td class="label">- Operations manager hire (assume Scott runs both)</td><td class="num neg">($50,000)</td><td class="num neg">($50,000)</td></tr>
+        <tr><td class="label">- Annual debt service</td><td class="num neg">($116,584)</td><td class="num neg">($116,584)</td></tr>
+        <tr><td class="label"><strong>Year 1 free cash flow</strong></td><td class="num pos"><strong>$125,662</strong></td><td class="num pos"><strong>$205,662</strong></td></tr>
+      </tbody>
+    </table>
+
+    <h3>Why this is bigger than just solving the master plumber problem</h3>
+    <ul>
+      <li><strong>Master plumber problem solved on day one.</strong> Two licensed master plumbers plus the existing owner (transitionable). No recruiting, no salary risk, no waiting.</li>
+      <li><strong>$1.43M in revenue added overnight</strong> to the DHC umbrella. Combined book becomes substantially larger and more diversified.</li>
+      <li><strong>Marketing engine multiplier.</strong> The target spends $4,358/yr on advertising. Zero. Your existing infrastructure (website, GBP, social, eventually call tracking) bolts onto a $1.43M business with no marketing today. Conservative 20% growth = $286K incremental revenue.</li>
+      <li><strong>Recurring revenue base.</strong> Three property management contracts at 80% of revenue is concentration risk (we'll address it), but it's also $1.14M of recurring billings. That's the kind of base most service businesses dream about.</li>
+      <li><strong>Cross-sell.</strong> HVAC customers have plumbing needs. Plumbing customers have HVAC needs. The lifetime value math on a combined customer is meaningfully higher than either alone.</li>
+      <li><strong>Permit-pulling capability.</strong> Unlocks new construction, full remodels, water heater installs that require permits, and bath/kitchen work you currently refer out.</li>
+    </ul>
+
+    <h3>The risks (and what to do about them)</h3>
+    <table class="data">
+      <thead><tr><th>Risk</th><th>Mitigation</th></tr></thead>
+      <tbody>
+        <tr><td class="label">3 PM clients = 80% of revenue (concentration)</td><td class="label">Validate contracts, talk to each PM contact pre-close, structure earn-out tied to retention</td></tr>
+        <tr><td class="label">Owner does quoting and scheduling</td><td class="label">90-day transition agreement, document the process, train ops manager during overlap</td></tr>
+        <tr><td class="label">Revenue declined slightly 2023 to 2024</td><td class="label">Decline is ~1.3%, essentially flat. Margin actually improved. Not a red flag.</td></tr>
+        <tr><td class="label">Wage growth ($229K to $259K)</td><td class="label">Validate this isn't a one-time event. May be union, raises, or new hire. Worth a question.</td></tr>
+        <tr><td class="label">Cultural integration</td><td class="label">Keep plumbing crew intact, don't force HVAC processes on day one, lead with stability</td></tr>
+        <tr><td class="label">Financing requires personal guarantee</td><td class="label">Standard for SBA. Real risk, but manageable with the cash flow profile.</td></tr>
+      </tbody>
+    </table>
+
+    <div class="callout">
+      <p><strong>The recommendation:</strong> Don't recruit. Run financial diligence on the acquisition. If the PM contracts hold up under direct conversation and the seller will sign a non-compete and 90-day transition, this is the move. It solves the master plumber problem, doubles your effective business, and hands you a $1.43M revenue book with no marketing applied yet.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PRIORITY SEQUENCE -->
+<section id="sequence">
+  <div class="container">
+    <div class="section-label">The Plan</div>
+    <h2 class="section-title">Lowest effort, highest impact, in order.</h2>
+    <p class="section-lede">Here's how I'd run the next 90 days if it were my business. The acquisition track runs in parallel because it has its own timeline.</p>
+
+    <div class="seq-item">
+      <div class="seq-num">1</div>
+      <div class="seq-body">
+        <h5>Install channel attribution and lightweight reporting</h5>
+        <p>Visibility on every inbound lead. Tag every booked job with the channel that produced it. Within 30 days you have a real picture of what each marketing dollar is producing.</p>
+      </div>
+      <div class="seq-meta">Week 1</div>
+    </div>
+    <div class="seq-item">
+      <div class="seq-num">2</div>
+      <div class="seq-body">
+        <h5>Activate the hiring funnel</h5>
+        <p>Launch the two landing pages. Turn on Meta. Route screens to one calendar. The funnel is already built. It just needs activation.</p>
+      </div>
+      <div class="seq-meta">Week 2</div>
+    </div>
+    <div class="seq-item">
+      <div class="seq-num">3</div>
+      <div class="seq-body">
+        <h5>Open conversations with the plumbing seller</h5>
+        <p>NDA, request 3 years of financials (we have 2 already), tax returns, customer concentration breakdown, contracts with the 3 property management companies. Site visit.</p>
+      </div>
+      <div class="seq-meta">Week 2 to 3</div>
+    </div>
+    <div class="seq-item">
+      <div class="seq-num">4</div>
+      <div class="seq-body">
+        <h5>Conversion audit on existing leads</h5>
+        <p>Listen to 50 inbound calls. Map where they die. Tighten dispatcher script. Add maintenance plan offer at every close. The close-rate lever is where real dollars live.</p>
+      </div>
+      <div class="seq-meta">Week 3 to 4</div>
+    </div>
+    <div class="seq-item">
+      <div class="seq-num">5</div>
+      <div class="seq-body">
+        <h5>Stand up the referral bounty</h5>
+        <p>Bounty for any current tech who refers a hire that stays 90 days. One-page memo to the team.</p>
+      </div>
+      <div class="seq-meta">Week 4</div>
+    </div>
+    <div class="seq-item">
+      <div class="seq-num">6</div>
+      <div class="seq-body">
+        <h5>Acquisition diligence + bank conversations</h5>
+        <p>SBA 7(a) lender pre-qualification, Quality of Earnings review, customer concentration validation calls, asset inspection, structure offer with retention earn-out.</p>
+      </div>
+      <div class="seq-meta">Month 2</div>
+    </div>
+    <div class="seq-item">
+      <div class="seq-num">7</div>
+      <div class="seq-body">
+        <h5>Roll out the marketing accountability scorecard</h5>
+        <p>Once 30 days of attribution data exists, both agencies receive a unified monthly scorecard: spend, leads, cost per lead, conversion to booked job, revenue produced.</p>
+      </div>
+      <div class="seq-meta">Month 2 to 3</div>
+    </div>
+    <div class="seq-item">
+      <div class="seq-num">8</div>
+      <div class="seq-body">
+        <h5>Build the cohesive cross-channel marketing strategy</h5>
+        <p>Take what's working from Vince and Brian, sharpen it, unify it. Consistent message and targeting across Google and social so the whole engine works as one system for DHC.</p>
+      </div>
+      <div class="seq-meta">Month 3</div>
+    </div>
+  </div>
+</section>
+
+<!-- TOTAL REVENUE UNLOCK -->
+<section id="unlock">
+  <div class="container">
+    <div class="section-label">Total Revenue Unlock</div>
+    <h2 class="section-title">What's on the table when each constraint is removed.</h2>
+    <p class="section-lede">Stack the math from each constraint and the year-one revenue picture for DHC looks like this. Conservative assumptions throughout, room to outperform on every line.</p>
+
+    <h3>Year 1 revenue unlock by constraint</h3>
+    <table class="data">
+      <thead><tr><th>Constraint unlocked</th><th>Mechanism</th><th>Year 1 revenue</th></tr></thead>
+      <tbody>
+        <tr><td class="label">Tech hiring funnel</td><td class="label">1 to 2 seats filled by Q3, $30K/mo per seat</td><td class="num pos">$360,000</td></tr>
+        <tr><td class="label">Marketing operating system</td><td class="label">20% efficiency lift + close-rate improvement on existing $4K/mo spend</td><td class="num pos">$60,000 to $90,000</td></tr>
+        <tr><td class="label">Master plumber capability (organic, before acquisition)</td><td class="label">Water heaters, tankless, bath/kitchen, commercial bundles</td><td class="num pos">$200,000 to $280,000</td></tr>
+        <tr><td class="label"><strong>Subtotal: organic growth path</strong></td><td class="label"><strong>Without the acquisition</strong></td><td class="num pos"><strong>$620K to $730K</strong></td></tr>
+      </tbody>
+    </table>
+
+    <h3>If we close on the Northville plumbing acquisition</h3>
+    <table class="data">
+      <thead><tr><th>Additional unlock</th><th>Mechanism</th><th>Year 1 revenue</th></tr></thead>
+      <tbody>
+        <tr><td class="label">Acquired company revenue</td><td class="label">Existing book, no marketing applied yet</td><td class="num pos">$1,430,000</td></tr>
+        <tr><td class="label">Marketing engine applied to plumbing co</td><td class="label">Conservative 20% lift on a business with zero marketing today</td><td class="num pos">$80,000+</td></tr>
+        <tr><td class="label"><strong>Year 1 revenue with acquisition</strong></td><td class="label"><strong>Combined DHC + plumbing co</strong></td><td class="num pos"><strong>$2.0M+</strong></td></tr>
+      </tbody>
+    </table>
+
+    <div class="callout green">
+      <p><strong>The headline:</strong> Three constraints removed produces $620K to $730K in year one without doing the acquisition. With the acquisition, it's $2 million plus, and you've added two master plumbers, four trucks, three locked-in PM contracts, and a marketing engine that makes the combined business work harder than either piece alone.</p>
+    </div>
+  </div>
+</section>
+
+<!-- INVESTMENT -->
+<section id="investment">
+  <div class="container">
+    <div class="section-label">Investment</div>
+    <h2 class="section-title">What it costs to run this with you.</h2>
+    <p class="section-lede">Clean, transparent pricing. Rivet's role is the operating layer that ties the whole plan together. Pass-through items go direct to the providers so you see exactly where every dollar lands.</p>
+
+    <h3>Rivet engagement</h3>
+    <table class="data">
+      <thead><tr><th>Line item</th><th>Amount</th><th>Note</th></tr></thead>
+      <tbody>
+        <tr><td class="label">Monthly retainer</td><td class="num">$3,850 / month</td><td class="label">6-month minimum</td></tr>
+        <tr><td class="label">Total retainer (6 months)</td><td class="num">$23,100</td><td class="label">Covers all three constraints</td></tr>
+        <tr><td class="label">Acquisition success fee (1.5% of deal value)</td><td class="num">$12,000</td><td class="label">Only paid if acquisition closes</td></tr>
+        <tr><td class="label"><strong>Rivet total: deal closes</strong></td><td class="num"><strong>$35,100</strong></td><td class="label">Across 6 months</td></tr>
+        <tr><td class="label"><strong>Rivet total: deal does not close</strong></td><td class="num"><strong>$23,100</strong></td><td class="label">Retainer only</td></tr>
+      </tbody>
+    </table>
+
+    <h3>What's included in the retainer</h3>
+    <ul>
+      <li>Channel attribution and lightweight reporting setup, plus monthly review</li>
+      <li>Hiring funnel activation, ad management, candidate pipeline coordination</li>
+      <li>Close-rate audit on existing leads, dispatcher script work, maintenance-plan offer integration</li>
+      <li>Marketing accountability scorecard for both agencies, monthly review participation</li>
+      <li>Cohesive cross-channel marketing strategy across Vince and Brian</li>
+      <li>Operational and strategic due diligence on the plumbing acquisition</li>
+      <li>Deal structuring, SBA lender introduction, integration planning</li>
+      <li>Weekly 30-minute check-in, monthly written ops report</li>
+    </ul>
+
+    <h3>What's included in the success fee</h3>
+    <ul>
+      <li>Quarterback the entire acquisition end-to-end</li>
+      <li>Lead operational and strategic due diligence (customer concentration, asset inspection, process mapping)</li>
+      <li>Coordinate Quality of Earnings CPA scope and review findings</li>
+      <li>Coordinate M&A attorney scope and document review</li>
+      <li>Structure the offer, including retention earn-out and 90-day transition agreement</li>
+      <li>Lead 30-60-90 day integration of the plumbing co into DHC</li>
+    </ul>
+
+    <h3>Pass-through items (paid direct by DHC)</h3>
+    <table class="data">
+      <thead><tr><th>Item</th><th>Estimated cost</th><th>When</th></tr></thead>
+      <tbody>
+        <tr><td class="label">CallRail / call tracking subscription</td><td class="num">~$90 / month</td><td class="label">Ongoing during engagement</td></tr>
+        <tr><td class="label">Meta ad budget (hiring funnel)</td><td class="num">~$1,000 / month</td><td class="label">Recommended starting point</td></tr>
+        <tr><td class="label">Quality of Earnings review (CPA)</td><td class="num">$5,000 to $10,000</td><td class="label">Only if acquisition proceeds</td></tr>
+        <tr><td class="label">M&A attorney</td><td class="num">$5,000 to $15,000</td><td class="label">Only if acquisition proceeds</td></tr>
+      </tbody>
+    </table>
+
+    <div class="callout">
+      <p><strong>Honest framing:</strong> $3,850/month is below market for the scope of this work. We're pricing for the relationship and the proof point, not the maximum extractable fee. At month 6, with attribution data flowing, a hire in the seat, and a closed acquisition (or a structured pass), we revisit the engagement together.</p>
+    </div>
+
+    <h3>The ROI math</h3>
+    <table class="data">
+      <thead><tr><th>Investment</th><th>Year 1 revenue unlock</th><th>ROI</th></tr></thead>
+      <tbody>
+        <tr><td class="label">$23,100 (no acquisition)</td><td class="num pos">$620K to $730K</td><td class="num pos">27x to 32x</td></tr>
+        <tr><td class="label">$35,100 (acquisition closes)</td><td class="num pos">$2.0M+</td><td class="num pos">57x+</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- NEXT STEPS -->
+<section id="next">
+  <div class="container">
+    <div class="section-label">Next Steps</div>
+    <h2 class="section-title">What I need from you, what I'll do.</h2>
+
+    <h3>From Scott</h3>
+    <ul>
+      <li>Validation of the master plumber revenue assumption (water heaters, tankless, bath/kitchen, commercial bundles)</li>
+      <li>Answers on what Vince and Brian deliver today (spend, reporting, attribution, cadence)</li>
+      <li>Greenlight to begin a conversation with the plumbing seller under NDA</li>
+      <li>Permission to listen to 50 inbound calls for the close-rate audit</li>
+      <li>Approval on the engagement and start date</li>
+    </ul>
+
+    <h3>From Rivet (Matt)</h3>
+    <ul>
+      <li>Stand up channel attribution and the lead intake log inside DHC's existing tools</li>
+      <li>Launch the hiring funnel and route screens into a single pipeline</li>
+      <li>Run financial and operational validation on the plumbing acquisition (we already have 2024 IS, 2023 IS, asset list, cash flow)</li>
+      <li>Quarterback the QoE CPA and M&A attorney engagements</li>
+      <li>Coordinate the SBA lender introduction and pre-qualification</li>
+      <li>Deliver a 30/60/90 dashboard so you can see all three constraints in one place</li>
+    </ul>
+
+    <div class="quote">
+      <p>"Three constraints stand between DHC and the next two million in revenue. None of them require ripping up what you've built. They require an operating layer that makes everything you already do produce more."</p>
+      <div class="by">Matt Sitek, Rivet Automation</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-brand">RIVET <span>AUTOMATION</span></div>
+    <div class="footer-meta">
+      Growth Blueprint prepared for Diversified Heating &amp; Cooling<br>
+      <a href="mailto:hello@rivetops.io">hello@rivetops.io</a> &middot; (248) 243-4471<br>
+      Confidential. Prepared April 2026.
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
